@@ -6,7 +6,7 @@
 
 🌐 **Live**: https://debbyli1126.github.io/huacheng-crystal/
 🛒 **賣貨便**: https://myship.7-11.com.tw/general/detail/GM2508042675713
-📷 **Instagram**: [@huacheng.crystal](https://www.instagram.com/huacheng.crystal)
+📷 **Instagram**: [@huacheng_crystal](https://www.instagram.com/huacheng_crystal)
 
 ## 結構
 
