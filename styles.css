@@ -392,6 +392,131 @@ h1, h2, h3, h4, h5 {
   letter-spacing: 0.1em;
 }
 
+/* ---------- BaZi / 八字測算 ---------- */
+.bazi {
+  position: relative;
+  padding: 120px 0;
+  background: linear-gradient(135deg, #15122e 0%, #241f45 55%, #0d0a1f 100%);
+  color: #E8DDCB;
+  overflow: hidden;
+}
+.bazi-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 15% 20%, rgba(255,255,255,0.7), transparent 50%),
+    radial-gradient(1px 1px at 72% 12%, rgba(255,255,255,0.5), transparent 50%),
+    radial-gradient(1.4px 1.4px at 85% 44%, rgba(244,222,168,0.8), transparent 50%),
+    radial-gradient(1px 1px at 30% 65%, rgba(255,255,255,0.4), transparent 50%),
+    radial-gradient(1.6px 1.6px at 55% 85%, rgba(244,222,168,0.6), transparent 50%),
+    radial-gradient(1px 1px at 92% 78%, rgba(255,255,255,0.5), transparent 50%),
+    radial-gradient(1.2px 1.2px at 8% 50%, rgba(255,255,255,0.5), transparent 50%),
+    radial-gradient(1px 1px at 48% 30%, rgba(255,255,255,0.35), transparent 50%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.bazi-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  gap: 72px;
+  align-items: center;
+}
+.bazi-text .section-eyebrow { color: #E8C687; }
+.bazi-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 500;
+  color: #FAF5EC;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  margin-bottom: 24px;
+}
+.bazi-desc {
+  color: #D8CBB4;
+  font-size: 15px;
+  line-height: 2;
+  margin-bottom: 28px;
+}
+.bazi-desc em {
+  font-style: normal;
+  color: #F4DEA8;
+  border-bottom: 1px dashed rgba(244,222,168,0.5);
+  padding-bottom: 2px;
+}
+.bazi-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bazi-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  color: #E8DDCB;
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  padding-left: 2px;
+}
+.bazi-steps li span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: #E8C687;
+  min-width: 26px;
+}
+.bazi-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+.btn-cosmic {
+  background: linear-gradient(135deg, #F4DEA8, #C9A77E);
+  color: #2b1f0f;
+  padding: 16px 32px;
+  font-weight: 500;
+  box-shadow: 0 8px 28px rgba(201,167,126,0.35);
+}
+.btn-cosmic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(244,222,168,0.5);
+  color: #2b1f0f;
+}
+.btn-ghost-light {
+  color: #F4DEA8;
+  border-color: #F4DEA8;
+}
+.btn-ghost-light:hover {
+  background: #F4DEA8;
+  color: #2b1f0f;
+}
+.bazi-note {
+  font-size: 12px;
+  color: rgba(216,203,180,0.6);
+  margin-top: 20px;
+  letter-spacing: 0.05em;
+  line-height: 1.7;
+}
+.bazi-visual {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 32px 70px rgba(0,0,0,0.5);
+  transform: perspective(900px) rotateY(-3deg);
+  transition: transform .5s ease;
+}
+.bazi-visual:hover { transform: perspective(900px) rotateY(0deg); }
+.bazi-visual img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* ---------- Products ---------- */
 .products {
   padding: 120px 0;
@@ -652,6 +777,64 @@ h1, h2, h3, h4, h5 {
   line-height: 1.9;
 }
 
+/* ---------- Crystal Guides (infographics) ---------- */
+.guides {
+  padding: 120px 0;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
+}
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 8px;
+}
+.guide-card {
+  position: relative;
+  background: var(--paper);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform .4s ease, box-shadow .4s ease;
+  display: block;
+  color: inherit;
+}
+.guide-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+.guide-card:hover img { transform: scale(1.03); }
+.guide-card img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform .6s ease;
+  background: var(--cream-2);
+}
+.guide-label {
+  padding: 22px 24px 26px;
+  border-top: 1px solid var(--line);
+}
+.guide-tag {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--rose-deep);
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+.guide-label h4 {
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.guide-label p {
+  color: var(--ink-mute);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
 /* ---------- Guide ---------- */
 .guide { padding: 120px 0; background: var(--cream); }
 .guide-grid {
@@ -770,6 +953,13 @@ h1, h2, h3, h4, h5 {
   .feat-img { min-height: 320px; }
   .feat-img::after { background: linear-gradient(180deg, transparent 60%, rgba(21,18,46,0.55) 100%); }
   .feat-body { padding: 36px 32px 40px; }
+
+  .bazi-inner { grid-template-columns: 1fr; gap: 48px; }
+  .bazi-visual { transform: none; max-width: 520px; margin: 0 auto; }
+  .bazi-visual:hover { transform: none; }
+
+  .guides-grid { grid-template-columns: repeat(2, 1fr); }
+  .guide-card img { height: 320px; }
 }
 
 @media (max-width: 640px) {
@@ -794,13 +984,18 @@ h1, h2, h3, h4, h5 {
 
   .product-grid { grid-template-columns: 1fr; gap: 24px; }
   .guide-grid { grid-template-columns: 1fr; }
+  .guides-grid { grid-template-columns: 1fr; gap: 20px; }
+  .guide-card img { height: 280px; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
 
   .hero { min-height: 88vh; padding: 80px 0 60px; }
   .hero-sub br { display: none; }
 
-  .story, .products, .guide, .contact { padding: 80px 0; }
+  .story, .products, .guide, .contact, .bazi, .guides { padding: 80px 0; }
   .features { padding: 64px 0; }
+
+  .bazi-cta { flex-direction: column; }
+  .bazi-cta .btn { width: 100%; text-align: center; }
 
   .feat-body { padding: 28px 24px 32px; }
   .feat-badge { font-size: 11px; padding: 6px 12px; }
