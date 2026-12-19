@@ -352,27 +352,30 @@ h1, h2, h3, h4, h5 {
 }
 .visual-card {
   position: absolute;
-  border-radius: 6px;
+  border-radius: 8px;
   box-shadow: var(--shadow-md);
+  overflow: hidden;
+  background: var(--cream-2);
+}
+.visual-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .v-rose {
-  width: 60%; height: 60%;
+  width: 62%; height: 62%;
   top: 0; left: 0;
-  background:
-    radial-gradient(circle at 30% 30%, #FBE3E6 0%, #F4C2C8 50%, #E5A4AB 100%);
 }
 .v-amethyst {
   width: 55%; height: 55%;
   bottom: 0; right: 0;
-  background:
-    radial-gradient(circle at 70% 30%, #E8D5F0 0%, #C9B0DC 50%, #9F84BD 100%);
 }
 .v-citrine {
-  width: 35%; height: 35%;
-  top: 18%; right: 18%;
-  background:
-    radial-gradient(circle at 50% 30%, #FFF1C2 0%, #F4D88C 50%, #D4A574 100%);
+  width: 38%; height: 38%;
+  top: 20%; right: 14%;
   z-index: 1;
+  box-shadow: var(--shadow-lg);
 }
 
 .story-text p { color: var(--ink-soft); margin-bottom: 18px; font-size: 15px; }
@@ -414,38 +417,33 @@ h1, h2, h3, h4, h5 {
   transform: translateY(-8px);
   box-shadow: var(--shadow-lg);
 }
-.card:hover .card-img { transform: scale(1.04); }
 .card:hover .buy { color: var(--rose-deep); letter-spacing: 0.2em; }
 
 .card-img {
-  height: 280px;
+  height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform .6s ease;
   position: relative;
   overflow: hidden;
+  background: var(--cream-2);
 }
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .6s ease;
+  display: block;
+}
+.card:hover .card-img img { transform: scale(1.06); }
 .card-img::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(255,255,255,0.2));
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 70%, rgba(255,255,255,0.15));
 }
-.img-emoji {
-  font-size: 64px;
-  filter: drop-shadow(0 6px 16px rgba(0,0,0,0.15));
-  position: relative;
-  z-index: 1;
-}
-
-/* Each product gets a unique gradient */
-.p-tree    { background: radial-gradient(circle at 40% 40%, #DCEAD3, #A8C99A 80%); }
-.p-phone   { background: radial-gradient(circle at 40% 40%, #F4DCC8, #D9A983 80%); }
-.p-bowl    { background: radial-gradient(circle at 40% 40%, #F7F2EA, #DCD0BD 80%); }
-.p-ghost   { background: radial-gradient(circle at 40% 40%, #C9DFC5, #6B9A6D 80%); }
-.p-five    { background: radial-gradient(circle at 40% 40%, #F0E0EB, #C9A3C4 80%); }
-.p-pyramid { background: radial-gradient(circle at 40% 40%, #4D4040, #1B1414 85%); }
 
 .card-body { padding: 24px 26px 28px; }
 
@@ -480,6 +478,12 @@ h1, h2, h3, h4, h5 {
   font-size: 22px;
   color: var(--ink);
   letter-spacing: 0.05em;
+}
+.price small {
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.02em;
+  margin-left: 4px;
 }
 .buy {
   font-size: 12px;
